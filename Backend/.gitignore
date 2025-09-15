@@ -22,3 +22,9 @@ coverage/
 # Optional: build/dist folders if you ever add transpiling
 dist/
 build/
+
+# Uploaded files (keep out of repo)
+uploads/
+
+# VS Code settings (optional)
+.vscode/
