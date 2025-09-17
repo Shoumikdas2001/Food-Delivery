@@ -7,8 +7,7 @@ const addToCart = async (req, res) => {
     let cartData = await userData.cartData;
     if (!cartData[req.body.itemId]) {
       cartData[req.body.itemId] = 1;
-    }
-    else {
+    } else {
       cartData[req.body.itemId] += 1;
     }
     await userModel.findByIdAndUpdate(req.body.userId, { cartData });
@@ -17,7 +16,7 @@ const addToCart = async (req, res) => {
     console.log(error);
     res.json({ success: false, message: "Error while adding to cart" });
   }
-}
+};
 
 // remove items from user cart
 const removeFromCart = async (req, res) => {
@@ -33,7 +32,7 @@ const removeFromCart = async (req, res) => {
     console.log(error);
     res.json({ success: false, message: "Error while removing from cart" });
   }
-}
+};
 
 // get user cart data
 const getCart = async (req, res) => {
@@ -45,6 +44,6 @@ const getCart = async (req, res) => {
     console.log(error);
     res.json({ success: false, message: "Error while getting cart data" });
   }
-}
+};
 
-export { addToCart, removeFromCart, getCart }
+export { addToCart, removeFromCart, getCart };
